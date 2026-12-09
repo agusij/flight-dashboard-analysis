@@ -1,0 +1,5 @@
+/data/DB1C/
+/.venv/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
