@@ -23,7 +23,17 @@ The notebook reads `data/DB1C/DB1C.PUBLIC.202608.REL02.17NOV2026.parquet` direct
 3. Build the preparation script to reproduce the compact dataset in `data/processed/`.
 4. Build and verify the Streamlit dashboard locally, then deploy it on Community Cloud.
 
-To open the starter page locally from the same environment:
+## Rebuild the dashboard dataset
+
+After running the notebook, generate the compact JFK → LAX ticket sample from the same environment:
+
+```bash
+python scripts/prepare_data.py
+```
+
+The script writes `data/processed/jfk_lax_fares.csv` with the fare, operating airline and purchase window for each qualifying ticket. The August 2026 release should produce 16,841 rows.
+
+To open the dashboard locally from the same environment:
 
 ```bash
 python -m pip install -r requirements.txt
