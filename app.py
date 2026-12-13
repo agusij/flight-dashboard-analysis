@@ -1,7 +1,7 @@
 import csv
 import json
 from datetime import date
-from math import asinh, atan, degrees, log2, pi, radians, sinh, tan
+from math import asinh, atan, degrees, log2, pi, radians, sinh, sqrt, tan
 from pathlib import Path
 
 import pydeck as pdk
@@ -139,21 +139,81 @@ def destination_map_view(coordinates):
     )
 
 
-def show_destination_map(origin, destination, routes, minimum):
+FARE_COLORS = ([33, 115, 175], [106, 36, 143])
+
+
+def volume_radius(count, maximum):
+    return sqrt(25 + 375 * count / maximum) if maximum else 5
+
+
+def show_map_legend(mode, fares, counts):
+    if not fares:
+        st.caption("Gray markers indicate routes with reported $0 fares only.")
+        return
+    if mode == "Median fare":
+        low, high = min(fares), max(fares)
+        if low == high:
+            st.caption(f"Median paid fare: ${low:,.2f} · Gray markers indicate no positive fares.")
+            return
+        colors = ", ".join(f"rgb({', '.join(map(str, color))})" for color in FARE_COLORS)
+        st.html(f"""
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.85rem">
+                <strong>Median paid fare</strong><span>${low:,.0f}</span>
+                <span aria-hidden="true" style="width:82px;height:7px;border-radius:4px;
+                    background:linear-gradient(90deg, {colors})"></span>
+                <span>${high:,.0f}</span><span>· Gray: no positive fares</span>
+            </div>
+        """)
+        return
+
+    low_count, high_count = min(counts), max(counts)
+    samples = sorted({low_count, high_count})
+    circles = " ".join(
+        f'<span style="display:inline-flex;align-items:center;gap:6px">'
+        f'<span aria-hidden="true" style="width:{2 * volume_radius(count, high_count):.0f}px;'
+        f'height:{2 * volume_radius(count, high_count):.0f}px;border-radius:50%;background:#167e75"></span>'
+        f'<span>{count:,}</span></span>'
+        for count in samples
+    )
+    st.html(f"""
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:.85rem">
+            <strong>Positive fare tickets</strong>{circles}<span>· Gray: no positive fares</span>
+        </div>
+    """)
+
+
+def show_destination_map(origin, destination, routes, minimum, mode):
     airports, boundaries = load_map_reference()
-    points = [
-        {
-            **row, **airports[row["Destination"]],
-            "Radius": 11 if row["Destination"] == destination else 7,
-            "Color": [13, 118, 110] if row["Destination"] == destination else [37, 99, 235],
-            "Fare": f"${row['Median paid fare (USD)']:,.2f}" if row["Positive fares"] else "—",
-            "Tickets": f"{row['Positive fares']:,}",
-        }
-        for row in routes if row["Destination"] in airports
-    ]
-    if not points:
+    mapped_routes = [row for row in routes if row["Destination"] in airports]
+    if not mapped_routes:
         st.info("Airport coordinates are unavailable for the current destinations.")
         return
+
+    fares = [row["Median paid fare (USD)"] for row in mapped_routes if row["Median paid fare (USD)"] is not None]
+    counts = [row["Positive fares"] for row in mapped_routes if row["Positive fares"] > 0]
+    low, high = (min(fares), max(fares)) if fares else (0, 0)
+    maximum = max(counts, default=0)
+    points = []
+    for row in mapped_routes:
+        fare, count = row["Median paid fare (USD)"], row["Positive fares"]
+        active = row["Destination"] == destination
+        if fare is None:
+            color = [112, 122, 135]
+        elif mode == "Ticket volume":
+            color = [22, 126, 117]
+        else:
+            fraction = (fare - low) / (high - low) if high > low else 0
+            color = [round(start + fraction * (end - start))
+                     for start, end in zip(*FARE_COLORS)]
+        points.append({
+            **row, **airports[row["Destination"]],
+            "Radius": volume_radius(count, maximum) if mode == "Ticket volume" else 8,
+            "Color": color,
+            "Outline": [17, 24, 39] if active else [255, 255, 255],
+            "OutlineWidth": 3 if active else 1,
+            "Fare": f"${fare:,.2f}" if fare is not None else "—",
+            "Tickets": f"{count:,}",
+        })
 
     origin_point = airports.get(origin)
     selected = next((point for point in points if point["Destination"] == destination), None)
@@ -177,7 +237,8 @@ def show_destination_map(origin, destination, routes, minimum):
     layers.append(pdk.Layer(
         "ScatterplotLayer", points, id="destinations", pickable=True, auto_highlight=True,
         get_position="[Longitude, Latitude]", get_fill_color="Color", get_radius="Radius",
-        radius_units="pixels", stroked=True, get_line_color=[255, 255, 255], line_width_min_pixels=1,
+        radius_units="pixels", stroked=True, get_line_color="Outline",
+        get_line_width="OutlineWidth", line_width_units="pixels", line_width_min_pixels=1,
     ))
     coordinates = [
         [point["Longitude"], point["Latitude"]] for point in points + ([origin_point] if origin_point else [])
@@ -192,6 +253,7 @@ def show_destination_map(origin, destination, routes, minimum):
         key=key, height=MAP_HEIGHT,
         on_select=lambda: select_map_destination(key, {point["Destination"] for point in points}),
     )
+    show_map_legend(mode, fares, counts)
     if len(points) < len(routes):
         st.caption("Use the destination selector for routes without a map marker.")
 
@@ -289,6 +351,7 @@ def show_market_explorer(markets):
     if st.session_state.get("route_origin") != origin or st.session_state.get("route_destination") not in destinations:
         st.session_state["route_origin"] = origin
         st.session_state["route_destination"] = "LAX" if origin == "JFK" and "LAX" in destinations else destinations[0]
+    paid_routes = [row for row in routes if row["Positive fares"]]
     map_column, summary_column = st.columns([3, 1], gap="large")
     with summary_column:
         destination = st.selectbox("Destination", destinations, key="route_destination")
@@ -300,33 +363,39 @@ def show_market_explorer(markets):
             f"{selected['Positive fares']:,} positive fares · "
             f"{selected['Reported $0 fares']:,} reported $0 fares"
         )
+        if fare is not None:
+            rank = 1 + sum(row["Median paid fare (USD)"] > fare for row in paid_routes)
+            tied = sum(row["Median paid fare (USD)"] == fare for row in paid_routes) > 1
+            label = f"Tied for #{rank}" if tied else f"#{rank}"
+            st.markdown(f"**{label} of {len(paid_routes):,} destinations by median paid fare**")
+            st.caption("Ranked highest fare first among destinations that meet the current filters.")
     with map_column:
-        st.markdown("**Destination map**")
+        mode = st.radio("Map measure", ["Median fare", "Ticket volume"], horizontal=True)
         st.caption("Click a destination to update the linked analysis views.")
-        show_destination_map(origin, destination, routes, minimum)
+        show_destination_map(origin, destination, routes, minimum, mode)
 
-    paid_routes = [row for row in routes if row["Positive fares"]]
-    if paid_routes:
-        st.markdown("**Fare and sample size by destination**")
-        show_chart(paid_routes, {
-            "mark": {"type": "circle", "size": 95},
-            "height": 320,
-            "encoding": {
-                "x": {"field": "Positive fares", "type": "quantitative",
-                      "title": "Positive fare records (log scale)", "scale": {"type": "log"}},
-                "y": {"field": "Median paid fare (USD)", "type": "quantitative",
-                      "scale": {"zero": False}, "axis": {"format": "$,.0f"}},
-                "color": {"condition": {"test": f"datum.Destination === '{destination}'", "value": "#0f766e"},
-                          "value": "#93a9bf"},
-                "tooltip": [{"field": field, "type": "nominal" if field == "Destination" else "quantitative"}
-                            for field in routes[0]],
-            },
-        })
-    st.dataframe(
-        routes, hide_index=True,
-        column_config={"Median paid fare (USD)": st.column_config.NumberColumn(format="dollar")},
-    )
-    st.caption("Sampled tickets shown here have a reported positive or $0 fare. Medians use positive fares only.")
+    with st.expander("Route data"):
+        if paid_routes:
+            st.markdown("**Fare and sample size by destination**")
+            show_chart(paid_routes, {
+                "mark": {"type": "circle", "size": 95},
+                "height": 320,
+                "encoding": {
+                    "x": {"field": "Positive fares", "type": "quantitative",
+                          "title": "Positive fare records (log scale)", "scale": {"type": "log"}},
+                    "y": {"field": "Median paid fare (USD)", "type": "quantitative",
+                          "scale": {"zero": False}, "axis": {"format": "$,.0f"}},
+                    "color": {"condition": {"test": f"datum.Destination === '{destination}'", "value": "#0f766e"},
+                              "value": "#93a9bf"},
+                    "tooltip": [{"field": field, "type": "nominal" if field == "Destination" else "quantitative"}
+                                for field in routes[0]],
+                },
+            })
+        st.dataframe(
+            routes, hide_index=True,
+            column_config={"Median paid fare (USD)": st.column_config.NumberColumn(format="dollar")},
+        )
+        st.caption("Sampled tickets shown here have a reported positive or $0 fare. Medians use positive fares only.")
 
     return origin, destination
 
@@ -710,13 +779,78 @@ def show_monthly_carrier_fares(periods, rows):
             })
 
 
+def standardized_fare_comparison(by_airline, market):
+    eligible = {airline: groups for airline, groups in by_airline.items() if len(groups) == len(WINDOWS)}
+    if not eligible:
+        return []
+    route_total = sum(int(row["paid_tickets"]) for row in market.values())
+    results = []
+    for airline, groups in eligible.items():
+        tickets = sum(int(row["paid_tickets"]) for row in groups.values())
+        observed = sum(float(row["mean_paid_usd"]) * int(row["paid_tickets"]) for row in groups.values()) / tickets
+        standardized = sum(
+            float(row["mean_paid_usd"]) * int(market[window]["paid_tickets"])
+            for window, row in groups.items()
+        ) / route_total
+        results.append({
+            "Airline": airline, "Paid tickets": tickets, "Observed mean (USD)": observed,
+            "Standardized mean (USD)": standardized, "Adjustment (USD)": standardized - observed,
+        })
+    return sorted(results, key=lambda row: -row["Standardized mean (USD)"])
+
+
+def benchmark_takeaway(results, monthly, observed_carriers):
+    def money(amount):
+        return f"\${amount:,.2f}"
+
+    if len(results) >= 2:
+        peers = sorted(results, key=lambda row: (row["Observed mean (USD)"], row["Airline"]))
+        low, high = peers[0], peers[-1]
+        before = high["Observed mean (USD)"] - low["Observed mean (USD)"]
+        after = high["Standardized mean (USD)"] - low["Standardized mean (USD)"]
+        carrier_pair = f"{high['Airline']} and {low['Airline']}"
+        if after < -0.005:
+            return (
+                f"{high['Airline']} had the higher observed mean by {money(before)}. "
+                f"At the same booking-window mix, {low['Airline']} has the higher mean by {money(-after)}."
+            )
+        if round(before, 2) == round(after, 2):
+            return f"The mean fare gap between {carrier_pair} is {money(before)} before and after standardization."
+        verb = "narrows" if after < before else "widens"
+        return (
+            f"The mean fare gap between {carrier_pair} {verb} from **{money(before)}** "
+            f"to **{money(abs(after))}** at the same booking-window mix."
+        )
+
+    for carrier in observed_carriers:
+        airline = carrier["airline"]
+        supported = sorted(
+            (row for row in monthly if row["airline"] == airline and int(row["paid_tickets"]) >= 50),
+            key=lambda row: row["report_month"],
+        )
+        if len(supported) >= 2:
+            summary = "; ".join(
+                f"{date.fromisoformat(row['report_month']):%b %Y} {money(float(row['median_paid_usd']))} "
+                f"({int(row['paid_tickets']):,} tickets)"
+                for row in (supported if len(supported) <= 3 else [supported[0], supported[-1]])
+            )
+            return f"**{airline} monthly median paid fare** • {summary}."
+
+    if len(observed_carriers) == 1:
+        row = observed_carriers[0]
+        return (
+            f"**{row['airline']}** is the only known operator with positive fares in the August sample. "
+            f"Its median was **{money(float(row['median_paid_usd']))}** across {int(row['paid_tickets']):,} tickets."
+        )
+
+    return "August carrier samples are too small for a standardized comparison. Use the coverage table to see how many tickets support each booking window."
+
+
 def show_airline_benchmark(route, rows, periods, monthly):
     if not route or not rows:
         st.info("Choose an origin and destination with fare details.")
         return
     st.subheader(f"{route[0]} → {route[1]}")
-    show_monthly_carrier_fares(periods, monthly)
-
     window_rows = [row for row in rows if row["purchase_window"] in WINDOWS]
     market = {
         row["purchase_window"]: row for row in window_rows
@@ -744,6 +878,11 @@ def show_airline_benchmark(route, rows, periods, monthly):
     if not observed_carriers:
         st.info("No positive fares with a known operating airline are available for this route.")
         return
+
+    results = standardized_fare_comparison(by_airline, market)
+    st.markdown("**Route takeaway**")
+    st.info(benchmark_takeaway(results, monthly, observed_carriers))
+    show_monthly_carrier_fares(periods, monthly)
 
     counts = {
         (row["airline"], row["purchase_window"]): int(row["paid_tickets"])
@@ -792,25 +931,10 @@ def show_airline_benchmark(route, rows, periods, monthly):
                 column_config={"Median paid fare (USD)": st.column_config.NumberColumn(format="dollar")})
         return
 
-    eligible = {airline: groups for airline, groups in by_airline.items() if len(groups) == len(WINDOWS)}
     st.markdown("**Mean fare at the same booking mix**")
-    if len(eligible) < 2:
-        st.info(f"{len(eligible)} carriers qualify. Standardization needs two carriers with at least 50 positive fares in each of the three booking windows.")
+    if len(results) < 2:
+        st.info(f"{len(results)} carriers qualify. Standardization needs two carriers with at least 50 positive fares in each of the three booking windows.")
         return
-    route_total = sum(int(row["paid_tickets"]) for row in market.values())
-    results = []
-    for airline, groups in eligible.items():
-        tickets = sum(int(row["paid_tickets"]) for row in groups.values())
-        observed = sum(float(row["mean_paid_usd"]) * int(row["paid_tickets"]) for row in groups.values()) / tickets
-        standardized = sum(
-            float(row["mean_paid_usd"]) * int(market[window]["paid_tickets"])
-            for window, row in groups.items()
-        ) / route_total
-        results.append({
-            "Airline": airline, "Paid tickets": tickets, "Observed mean (USD)": observed,
-            "Standardized mean (USD)": standardized, "Adjustment (USD)": standardized - observed,
-        })
-    results.sort(key=lambda row: -row["Standardized mean (USD)"])
     airline_axis = {
         "field": "Airline", "type": "nominal",
         "sort": [row["Airline"] for row in results],

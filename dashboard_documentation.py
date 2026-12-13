@@ -12,7 +12,9 @@ st.markdown(
     1. In **Market Explorer**, choose an origin state or territory, then an
        origin airport. The airport list follows the state filter.
     2. Choose a destination on the map or from the dropdown. The map fits the
-       visible airports when the filters change.
+       visible airports when the filters change. Switch between **Median fare**
+       and **Ticket volume** to compare destinations. The selected route summary
+       shows its median fare rank. Open **Route data** to see the full table.
     3. If the route list is empty, choose **See all routes** to include smaller
        samples. The default cutoff is 500 positive fares per route.
 
