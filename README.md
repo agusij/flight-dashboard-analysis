@@ -4,6 +4,10 @@ An interactive Streamlit dashboard for U.S. nonstop, one-way fares. It uses publ
 
 ## Explore the dashboard
 
+[Open the live Flight Fare Explorer](https://agusij-flight-fare-explorer.streamlit.app/) and click **Try JFK → LAX** to load the route across all three tabs.
+
+In the August 2026 BTS sample, Delta's mean paid fare on JFK → LAX was $224.79 above JetBlue's across the three documented booking windows. Applying the same booking-window mix to both airlines narrowed the gap to $190.09. See **Airline Benchmark** for the comparison.
+
 Use the top navigation to switch between **Flight Fare Explorer** and **Documentation**. The in-app guide explains route selection, metric definitions, and the data coverage.
 
 - **Market Explorer** filters origins by state or territory. Switch the map between median fare and ticket volume, then select a destination to update the linked analysis views. Its summary shows the fare rank among visible destinations. Expand **Route data** to see the scatterplot and full table. The default route cutoff is 500 positive fares. **See all routes** removes that cutoff.

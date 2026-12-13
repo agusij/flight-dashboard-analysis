@@ -104,6 +104,18 @@ def clear_sample_minimum():
     st.session_state["minimum_paid_tickets"] = 0
 
 
+def select_demo_route(minimum):
+    st.session_state.update({
+        "explorer_state": "All states and territories",
+        "explorer_origin": "JFK",
+        "minimum_paid_tickets": minimum,
+        "route_origin": "JFK",
+        "route_destination": "LAX",
+        "follow_market_explorer": True,
+        "follow_route_deep_dive": True,
+    })
+
+
 @st.cache_data
 def load_map_reference():
     with (REFERENCE_DIR / "airports.csv").open(encoding="utf-8", newline="") as file:
@@ -1002,8 +1014,16 @@ def show_airline_benchmark(route, rows, periods, monthly):
 def show_explorer():
     st.caption("August 2026 market snapshot · Nonstop, one-way tickets · Prices in USD, including taxes and fees")
 
-    explorer, deep_dive, benchmark = st.tabs(["Market Explorer", "Route Deep Dive", "Airline Benchmark"])
     markets = load_markets()
+    demo_route = next((row for row in markets if (row["origin"], row["destination"]) == ("JFK", "LAX")), None)
+    if demo_route is not None:
+        st.button(
+            "Try JFK → LAX", on_click=select_demo_route,
+            args=(500 if int(demo_route["paid_tickets"]) >= 500 else 0,),
+            help="Load JFK → LAX in Market Explorer and link both analysis tabs to that route.",
+        )
+
+    explorer, deep_dive, benchmark = st.tabs(["Market Explorer", "Route Deep Dive", "Airline Benchmark"])
     with explorer:
         explorer_route = show_market_explorer(markets)
     with deep_dive:

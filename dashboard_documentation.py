@@ -7,6 +7,17 @@ st.markdown(
     Use Flight Fare Explorer to compare prices paid for nonstop, one-way U.S.
     tickets in the BTS DB1C sample.
 
+    ## Try JFK → LAX
+
+    Open **Flight Fare Explorer** and click **Try JFK → LAX** to load the
+    route across all three tabs. Open **Airline Benchmark** to compare the
+    observed and standardized mean fares.
+
+    In the August 2026 BTS sample, Delta's mean paid fare on JFK → LAX was
+    $224.79 above JetBlue's across the three documented booking windows.
+    Applying the same booking-window mix to both airlines narrowed the
+    gap to $190.09.
+
     ## Choose a route
 
     1. In **Market Explorer**, choose an origin state or territory, then an
