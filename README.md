@@ -4,9 +4,11 @@ An interactive Streamlit dashboard for U.S. nonstop, one-way fares. It uses publ
 
 ## Explore the dashboard
 
+Use the top navigation to switch between **Flight Fare Explorer** and **Documentation**. The in-app guide explains route selection, metric definitions, and the data coverage.
+
 - **Market Explorer** filters origins by state or territory. Select a destination on the map or in the dropdown to update the linked analysis views. The default route cutoff is 500 positive fares. **See all routes** removes that cutoff.
 - **Route Deep Dive** shows median paid fare, sample ticket value, airline shares, booking-window fare ranges, and taxes. Turn off **Follow Market Explorer** to choose a route here.
-- **Airline Benchmark** compares monthly median fares and positive ticket counts for selected operating airlines. A monthly median needs at least 50 positive fares. The sample-size chart keeps smaller groups, and gaps mark months without eligible observations. The August comparison shows booking-window coverage and, where supported, observed and standardized carrier means.
+- **Airline Benchmark** compares monthly median fares and positive ticket counts for selected operating airlines. Turn off **Follow Route Deep Dive** to choose an independent route in this tab. A monthly median needs at least 50 positive fares. The sample-size chart keeps smaller groups, and gaps mark months without eligible observations. The August comparison shows booking-window coverage and, where supported, observed and standardized carrier means.
 
 ## Run locally
 

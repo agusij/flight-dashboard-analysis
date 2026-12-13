@@ -331,27 +331,27 @@ def show_market_explorer(markets):
     return origin, destination
 
 
-def select_analysis_route(markets, explorer_route):
+def select_analysis_route(markets, linked_route, *, prefix, linked_view):
     if not markets:
         return None
 
-    follow_explorer = st.toggle(
-        "Follow Market Explorer", value=True, key="follow_market_explorer",
+    follow = st.toggle(
+        f"Follow {linked_view}", value=True, key=f"follow_{linked_view.lower().replace(' ', '_')}",
         help="Turn this off to choose an origin and destination here.",
     )
-    if follow_explorer and explorer_route:
-        return explorer_route
-    if follow_explorer:
-        st.caption("Market Explorer has no selected route. Choose one below to continue.")
+    if follow and linked_route:
+        return linked_route
+    if follow:
+        st.caption(f"{linked_view} has no selected route. Choose one below to continue.")
 
-    preferred_origin, preferred_destination = explorer_route or ("JFK", "LAX")
-    state_column, origin_column, right = st.columns(3)
-    origin = origin_picker(markets, state_column, origin_column, "deep_dive", preferred_origin)
+    preferred_origin, preferred_destination = linked_route or ("JFK", "LAX")
+    state_column, origin_column, destination_column = st.columns(3)
+    origin = origin_picker(markets, state_column, origin_column, prefix, preferred_origin)
     destinations = sorted(row["destination"] for row in markets if row["origin"] == origin)
-    destination = right.selectbox(
-        "Deep Dive destination", destinations,
+    destination = destination_column.selectbox(
+        "Destination airport", destinations,
         index=destinations.index(preferred_destination) if preferred_destination in destinations else 0,
-        key=f"deep_dive_destination_{origin}",
+        key=f"{prefix}_destination_{origin}",
     )
     return origin, destination
 
@@ -712,7 +712,7 @@ def show_monthly_carrier_fares(periods, rows):
 
 def show_airline_benchmark(route, rows, periods, monthly):
     if not route or not rows:
-        st.info("Choose a route with fare details in Market Explorer or Route Deep Dive.")
+        st.info("Choose an origin and destination with fare details.")
         return
     st.subheader(f"{route[0]} → {route[1]}")
     show_monthly_carrier_fares(periods, monthly)
@@ -863,25 +863,39 @@ def show_airline_benchmark(route, rows, periods, monthly):
         })
 
 
-st.set_page_config(page_title="Flight Fare Explorer", layout="wide")
+def show_explorer():
+    st.caption("August 2026 market snapshot · Nonstop, one-way tickets · Prices in USD, including taxes and fees")
+
+    explorer, deep_dive, benchmark = st.tabs(["Market Explorer", "Route Deep Dive", "Airline Benchmark"])
+    markets = load_markets()
+    with explorer:
+        explorer_route = show_market_explorer(markets)
+    with deep_dive:
+        route = select_analysis_route(markets, explorer_route, prefix="deep_dive", linked_view="Market Explorer")
+        rows = route_rows(route)
+        periods, monthly = monthly_route_rows(route)
+        show_route_deep_dive(route, rows, periods, monthly)
+    with benchmark:
+        benchmark_route = select_analysis_route(markets, route, prefix="benchmark", linked_view="Route Deep Dive")
+        if benchmark_route == route:
+            show_airline_benchmark(route, rows, periods, monthly)
+        else:
+            benchmark_periods, benchmark_monthly = monthly_route_rows(benchmark_route)
+            show_airline_benchmark(benchmark_route, route_rows(benchmark_route), benchmark_periods, benchmark_monthly)
+
+    st.caption("Source [BTS DB1C Origin and Destination Survey](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product).")
+
+
+st.set_page_config(layout="wide")
+page = st.navigation([
+    st.Page(show_explorer, title="Flight Fare Explorer", default=True),
+    st.Page("dashboard_documentation.py", title="Documentation", url_path="documentation"),
+], position="top")
+
 title, theme = st.columns([5, 1], vertical_alignment="center")
 with title:
-    st.title("Flight Fare Explorer")
+    st.title(page.title)
 with theme:
     dark_mode = st.toggle("Dark mode", value=st.context.theme.type == "dark", key="dark_mode")
 apply_dashboard_theme(dark_mode)
-st.caption("August 2026 market snapshot · Nonstop, one-way tickets · Prices in USD, including taxes and fees")
-
-explorer, deep_dive, benchmark = st.tabs(["Market Explorer", "Route Deep Dive", "Airline Benchmark"])
-markets = load_markets()
-with explorer:
-    explorer_route = show_market_explorer(markets)
-with deep_dive:
-    route = select_analysis_route(markets, explorer_route)
-    rows = route_rows(route)
-    periods, monthly = monthly_route_rows(route)
-    show_route_deep_dive(route, rows, periods, monthly)
-with benchmark:
-    show_airline_benchmark(route, rows, periods, monthly)
-
-st.caption("Source [BTS DB1C Origin and Destination Survey](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product).")
+page.run()
