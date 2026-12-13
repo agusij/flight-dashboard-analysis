@@ -33,6 +33,18 @@ def apply_dashboard_theme(dark):
             background: {background};
             color: {foreground};
         }}
+        .stApp :is([data-testid="stTopNavLink"], [data-testid="stTopNavDropdownLink"]) {{
+            color: {foreground};
+        }}
+        .stApp :is([data-testid="stTopNavLink"], [data-testid="stTopNavDropdownLink"]) span {{
+            color: inherit;
+        }}
+        .stApp :is([data-testid="stTopNavLink"], [data-testid="stTopNavDropdownLink"]):is(
+            [aria-current="page"], :hover, :focus-visible
+        ) {{
+            background-color: {surface};
+            color: {foreground};
+        }}
         .stApp :is(h1, h2, h3, p, label, [role="tab"], [data-testid="stMetricValue"],
           [data-testid="stWidgetLabel"], [data-testid="stExpander"] summary) {{
             color: {foreground};
