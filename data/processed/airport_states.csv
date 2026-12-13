@@ -1,0 +1,641 @@
+airport,state_code,state_name,source_region
+7AK,AK,Alaska,US-AK
+81W,WA,Washington,US-WA
+A43,AK,Alaska,US-AK
+ABE,PA,Pennsylvania,US-PA
+ABI,TX,Texas,US-TX
+ABL,AK,Alaska,US-AK
+ABQ,NM,New Mexico,US-NM
+ABR,SD,South Dakota,US-SD
+ABY,GA,Georgia,US-GA
+ACK,MA,Massachusetts,US-MA
+ACT,TX,Texas,US-TX
+ACV,CA,California,US-CA
+ACY,NJ,New Jersey,US-NJ
+ADK,AK,Alaska,US-AK
+ADQ,AK,Alaska,US-AK
+AET,AK,Alaska,US-AK
+AEX,LA,Louisiana,US-LA
+AGN,AK,Alaska,US-AK
+AGS,GA,Georgia,US-GA
+AIA,NE,Nebraska,US-NE
+AIN,AK,Alaska,US-AK
+AKB,AK,Alaska,US-AK
+AKI,AK,Alaska,US-AK
+AKK,AK,Alaska,US-AK
+AKN,AK,Alaska,US-AK
+AKP,AK,Alaska,US-AK
+ALB,NY,New York,US-NY
+ALO,IA,Iowa,US-IA
+ALS,CO,Colorado,US-CO
+ALW,WA,Washington,US-WA
+ALZ,AK,Alaska,US-AK
+AMA,TX,Texas,US-TX
+ANC,AK,Alaska,US-AK
+ANI,AK,Alaska,US-AK
+ANV,AK,Alaska,US-AK
+AOO,PA,Pennsylvania,US-PA
+APA,CO,Colorado,US-CO
+APC,CA,California,US-CA
+APN,MI,Michigan,US-MI
+ARC,AK,Alaska,US-AK
+ART,NY,New York,US-NY
+ASE,CO,Colorado,US-CO
+ATK,AK,Alaska,US-AK
+ATL,GA,Georgia,US-GA
+ATT,AK,Alaska,US-AK
+ATW,WI,Wisconsin,US-WI
+ATY,SD,South Dakota,US-SD
+AUG,ME,Maine,US-ME
+AUK,AK,Alaska,US-AK
+AUS,TX,Texas,US-TX
+AVL,NC,North Carolina,US-NC
+AVP,PA,Pennsylvania,US-PA
+AXX,NM,New Mexico,US-NM
+AZA,AZ,Arizona,US-AZ
+AZO,MI,Michigan,US-MI
+BDL,CT,Connecticut,US-CT
+BED,MA,Massachusetts,US-MA
+BET,AK,Alaska,US-AK
+BFD,PA,Pennsylvania,US-PA
+BFF,NE,Nebraska,US-NE
+BFI,WA,Washington,US-WA
+BFL,CA,California,US-CA
+BGM,NY,New York,US-NY
+BGR,ME,Maine,US-ME
+BHB,ME,Maine,US-ME
+BHM,AL,Alabama,US-AL
+BID,RI,Rhode Island,US-RI
+BIH,CA,California,US-CA
+BIL,MT,Montana,US-MT
+BIS,ND,North Dakota,US-ND
+BJI,MN,Minnesota,US-MN
+BKC,AK,Alaska,US-AK
+BKW,WV,West Virginia,US-WV
+BLI,WA,Washington,US-WA
+BLV,IL,Illinois,US-IL
+BMI,IL,Illinois,US-IL
+BNA,TN,Tennessee,US-TN
+BOI,ID,Idaho,US-ID
+BOS,MA,Massachusetts,US-MA
+BPT,TX,Texas,US-TX
+BQK,GA,Georgia,US-GA
+BQN,PR,Puerto Rico,PR-U-A
+BRD,MN,Minnesota,US-MN
+BRL,IA,Iowa,US-IA
+BRO,TX,Texas,US-TX
+BRW,AK,Alaska,US-AK
+BTI,AK,Alaska,US-AK
+BTM,MT,Montana,US-MT
+BTR,LA,Louisiana,US-LA
+BTT,AK,Alaska,US-AK
+BTV,VT,Vermont,US-VT
+BUF,NY,New York,US-NY
+BUR,CA,California,US-CA
+BWI,MD,Maryland,US-MD
+BZN,MT,Montana,US-MT
+CAE,SC,South Carolina,US-SC
+CAK,OH,Ohio,US-OH
+CCR,CA,California,US-CA
+CDB,AK,Alaska,US-AK
+CDC,UT,Utah,US-UT
+CDR,NE,Nebraska,US-NE
+CDV,AK,Alaska,US-AK
+CEC,CA,California,US-CA
+CEZ,CO,Colorado,US-CO
+CGI,MO,Missouri,US-MO
+CHA,TN,Tennessee,US-TN
+CHO,VA,Virginia,US-VA
+CHS,SC,South Carolina,US-SC
+CHU,AK,Alaska,US-AK
+CID,IA,Iowa,US-IA
+CIK,AK,Alaska,US-AK
+CIU,MI,Michigan,US-MI
+CKB,WV,West Virginia,US-WV
+CLD,CA,California,US-CA
+CLE,OH,Ohio,US-OH
+CLL,TX,Texas,US-TX
+CLP,AK,Alaska,US-AK
+CLT,NC,North Carolina,US-NC
+CMH,OH,Ohio,US-OH
+CMI,IL,Illinois,US-IL
+CMX,MI,Michigan,US-MI
+CNM,NM,New Mexico,US-NM
+CNY,UT,Utah,US-UT
+COD,WY,Wyoming,US-WY
+COS,CO,Colorado,US-CO
+COU,MO,Missouri,US-MO
+CPR,WY,Wyoming,US-WY
+CPX,PR,Puerto Rico,PR-U-A
+CRP,TX,Texas,US-TX
+CRW,WV,West Virginia,US-WV
+CSG,GA,Georgia,US-GA
+CVG,KY,Kentucky,US-KY
+CVN,NM,New Mexico,US-NM
+CWA,WI,Wisconsin,US-WI
+CXF,AK,Alaska,US-AK
+CYF,AK,Alaska,US-AK
+CYS,WY,Wyoming,US-WY
+DAB,FL,Florida,US-FL
+DAL,TX,Texas,US-TX
+DAY,OH,Ohio,US-OH
+DCA,DC,District of Columbia,US-DC
+DDC,KS,Kansas,US-KS
+DEC,IL,Illinois,US-IL
+DEN,CO,Colorado,US-CO
+DFW,TX,Texas,US-TX
+DHB,WA,Washington,US-WA
+DHN,AL,Alabama,US-AL
+DIK,ND,North Dakota,US-ND
+DJT,FL,Florida,US-FL
+DLG,AK,Alaska,US-AK
+DLH,MN,Minnesota,US-MN
+DRG,AK,Alaska,US-AK
+DRO,CO,Colorado,US-CO
+DSM,IA,Iowa,US-IA
+DTW,MI,Michigan,US-MI
+DUJ,PA,Pennsylvania,US-PA
+DUT,AK,Alaska,US-AK
+DVL,ND,North Dakota,US-ND
+EAA,AK,Alaska,US-AK
+EAR,NE,Nebraska,US-NE
+EAT,WA,Washington,US-WA
+EAU,WI,Wisconsin,US-WI
+ECP,FL,Florida,US-FL
+EDA,AK,Alaska,US-AK
+EEK,AK,Alaska,US-AK
+EGE,CO,Colorado,US-CO
+EGX,AK,Alaska,US-AK
+EKO,NV,Nevada,US-NV
+ELD,AR,Arkansas,US-AR
+ELI,AK,Alaska,US-AK
+ELM,NY,New York,US-NY
+ELP,TX,Texas,US-TX
+ELV,AK,Alaska,US-AK
+EMK,AK,Alaska,US-AK
+ENA,AK,Alaska,US-AK
+ERI,PA,Pennsylvania,US-PA
+ESC,MI,Michigan,US-MI
+ESD,WA,Washington,US-WA
+EUG,OR,Oregon,US-OR
+EVV,IN,Indiana,US-IN
+EWB,MA,Massachusetts,US-MA
+EWN,NC,North Carolina,US-NC
+EWR,NJ,New Jersey,US-NJ
+EYW,FL,Florida,US-FL
+FAI,AK,Alaska,US-AK
+FAR,ND,North Dakota,US-ND
+FAT,CA,California,US-CA
+FAY,NC,North Carolina,US-NC
+FBS,WA,Washington,US-WA
+FCA,MT,Montana,US-MT
+FLG,AZ,Arizona,US-AZ
+FLL,FL,Florida,US-FL
+FLO,SC,South Carolina,US-SC
+FMN,NM,New Mexico,US-NM
+FNT,MI,Michigan,US-MI
+FOD,IA,Iowa,US-IA
+FRD,WA,Washington,US-WA
+FSD,SD,South Dakota,US-SD
+FSM,AR,Arkansas,US-AR
+FWA,IN,Indiana,US-IN
+FXE,FL,Florida,US-FL
+FYU,AK,Alaska,US-AK
+GAL,AK,Alaska,US-AK
+GAM,AK,Alaska,US-AK
+GCC,WY,Wyoming,US-WY
+GCK,KS,Kansas,US-KS
+GDV,MT,Montana,US-MT
+GEG,WA,Washington,US-WA
+GFK,ND,North Dakota,US-ND
+GGG,TX,Texas,US-TX
+GGW,MT,Montana,US-MT
+GJT,CO,Colorado,US-CO
+GLH,MS,Mississippi,US-MS
+GLV,AK,Alaska,US-AK
+GNU,AK,Alaska,US-AK
+GNV,FL,Florida,US-FL
+GPT,MS,Mississippi,US-MS
+GRB,WI,Wisconsin,US-WI
+GRI,NE,Nebraska,US-NE
+GRK,TX,Texas,US-TX
+GRR,MI,Michigan,US-MI
+GSO,NC,North Carolina,US-NC
+GSP,SC,South Carolina,US-SC
+GST,AK,Alaska,US-AK
+GTF,MT,Montana,US-MT
+GTR,MS,Mississippi,US-MS
+GUC,CO,Colorado,US-CO
+GUF,AL,Alabama,US-AL
+GUM,GU,Guam,GU-U-A
+GUP,NM,New Mexico,US-NM
+HCR,AK,Alaska,US-AK
+HDN,CO,Colorado,US-CO
+HEZ,MS,Mississippi,US-MS
+HGR,MD,Maryland,US-MD
+HHH,SC,South Carolina,US-SC
+HHR,CA,California,US-CA
+HIB,MN,Minnesota,US-MN
+HKB,AK,Alaska,US-AK
+HLN,MT,Montana,US-MT
+HNH,AK,Alaska,US-AK
+HNL,HI,Hawaii,US-HI
+HNM,HI,Hawaii,US-HI
+HNS,AK,Alaska,US-AK
+HOB,NM,New Mexico,US-NM
+HOM,AK,Alaska,US-AK
+HOT,AR,Arkansas,US-AR
+HOU,TX,Texas,US-TX
+HPB,AK,Alaska,US-AK
+HPN,NY,New York,US-NY
+HRL,TX,Texas,US-TX
+HRO,AR,Arkansas,US-AR
+HSL,AK,Alaska,US-AK
+HSV,AL,Alabama,US-AL
+HTS,WV,West Virginia,US-WV
+HUS,AK,Alaska,US-AK
+HVN,CT,Connecticut,US-CT
+HVR,MT,Montana,US-MT
+HYA,MA,Massachusetts,US-MA
+HYS,KS,Kansas,US-KS
+IAD,VA,Virginia,US-VA
+IAG,NY,New York,US-NY
+IAH,TX,Texas,US-TX
+IAN,AK,Alaska,US-AK
+ICT,KS,Kansas,US-KS
+IDA,ID,Idaho,US-ID
+IGG,AK,Alaska,US-AK
+IKO,AK,Alaska,US-AK
+ILG,DE,Delaware,US-DE
+ILM,NC,North Carolina,US-NC
+IMT,MI,Michigan,US-MI
+IND,IN,Indiana,US-IN
+INL,MN,Minnesota,US-MN
+IPL,CA,California,US-CA
+IRC,AK,Alaska,US-AK
+IRK,MO,Missouri,US-MO
+ISP,NY,New York,US-NY
+ITH,NY,New York,US-NY
+ITO,HI,Hawaii,US-HI
+IWD,MI,Michigan,US-MI
+JAC,WY,Wyoming,US-WY
+JAN,MS,Mississippi,US-MS
+JAX,FL,Florida,US-FL
+JBR,AR,Arkansas,US-AR
+JFK,NY,New York,US-NY
+JHM,HI,Hawaii,US-HI
+JLN,MO,Missouri,US-MO
+JMS,ND,North Dakota,US-ND
+JNU,AK,Alaska,US-AK
+JST,PA,Pennsylvania,US-PA
+KAE,AK,Alaska,US-AK
+KAL,AK,Alaska,US-AK
+KBC,AK,Alaska,US-AK
+KCC,AK,Alaska,US-AK
+KCG,AK,Alaska,US-AK
+KCL,AK,Alaska,US-AK
+KCQ,AK,Alaska,US-AK
+KEB,AK,Alaska,US-AK
+KEH,WA,Washington,US-WA
+KEK,AK,Alaska,US-AK
+KFP,AK,Alaska,US-AK
+KGK,AK,Alaska,US-AK
+KGX,AK,Alaska,US-AK
+KKA,AK,Alaska,US-AK
+KKB,AK,Alaska,US-AK
+KKH,AK,Alaska,US-AK
+KKI,AK,Alaska,US-AK
+KLG,AK,Alaska,US-AK
+KLL,AK,Alaska,US-AK
+KLN,AK,Alaska,US-AK
+KLW,AK,Alaska,US-AK
+KMO,AK,Alaska,US-AK
+KNW,AK,Alaska,US-AK
+KOA,HI,Hawaii,US-HI
+KOT,AK,Alaska,US-AK
+KOY,AK,Alaska,US-AK
+KOZ,AK,Alaska,US-AK
+KPN,AK,Alaska,US-AK
+KPR,AK,Alaska,US-AK
+KPV,AK,Alaska,US-AK
+KSM,AK,Alaska,US-AK
+KTB,AK,Alaska,US-AK
+KTN,AK,Alaska,US-AK
+KTS,AK,Alaska,US-AK
+KUK,AK,Alaska,US-AK
+KVC,AK,Alaska,US-AK
+KVL,AK,Alaska,US-AK
+KWK,AK,Alaska,US-AK
+KWN,AK,Alaska,US-AK
+KWP,AK,Alaska,US-AK
+KWT,AK,Alaska,US-AK
+KYK,AK,Alaska,US-AK
+KYU,AK,Alaska,US-AK
+LAF,IN,Indiana,US-IN
+LAL,FL,Florida,US-FL
+LAN,MI,Michigan,US-MI
+LAR,WY,Wyoming,US-WY
+LAS,NV,Nevada,US-NV
+LAW,OK,Oklahoma,US-OK
+LAX,CA,California,US-CA
+LBB,TX,Texas,US-TX
+LBF,NE,Nebraska,US-NE
+LBL,KS,Kansas,US-KS
+LCH,LA,Louisiana,US-LA
+LCK,OH,Ohio,US-OH
+LEB,NH,New Hampshire,US-NH
+LEX,KY,Kentucky,US-KY
+LFT,LA,Louisiana,US-LA
+LGA,NY,New York,US-NY
+LGB,CA,California,US-CA
+LIH,HI,Hawaii,US-HI
+LIT,AR,Arkansas,US-AR
+LKE,WA,Washington,US-WA
+LMA,AK,Alaska,US-AK
+LNK,NE,Nebraska,US-NE
+LNS,PA,Pennsylvania,US-PA
+LNY,HI,Hawaii,US-HI
+LRD,TX,Texas,US-TX
+LSE,WI,Wisconsin,US-WI
+LUP,HI,Hawaii,US-HI
+LUR,AK,Alaska,US-AK
+LWB,WV,West Virginia,US-WV
+LWS,ID,Idaho,US-ID
+LYH,VA,Virginia,US-VA
+MAF,TX,Texas,US-TX
+MAZ,PR,Puerto Rico,PR-U-A
+MBL,MI,Michigan,US-MI
+MBS,MI,Michigan,US-MI
+MCE,CA,California,US-CA
+MCG,AK,Alaska,US-AK
+MCI,MO,Missouri,US-MO
+MCK,NE,Nebraska,US-NE
+MCN,GA,Georgia,US-GA
+MCO,FL,Florida,US-FL
+MCW,IA,Iowa,US-IA
+MDT,PA,Pennsylvania,US-PA
+MDW,IL,Illinois,US-IL
+MEI,MS,Mississippi,US-MS
+MEM,TN,Tennessee,US-TN
+MFE,TX,Texas,US-TX
+MFR,OR,Oregon,US-OR
+MGM,AL,Alabama,US-AL
+MGW,WV,West Virginia,US-WV
+MHK,KS,Kansas,US-KS
+MHT,NH,New Hampshire,US-NH
+MIA,FL,Florida,US-FL
+MKE,WI,Wisconsin,US-WI
+MKG,MI,Michigan,US-MI
+MKK,HI,Hawaii,US-HI
+MKL,TN,Tennessee,US-TN
+MLB,FL,Florida,US-FL
+MLI,IL,Illinois,US-IL
+MLL,AK,Alaska,US-AK
+MLU,LA,Louisiana,US-LA
+MMH,CA,California,US-CA
+MNT,AK,Alaska,US-AK
+MOB,AL,Alabama,US-AL
+MOT,ND,North Dakota,US-ND
+MOU,AK,Alaska,US-AK
+MQT,MI,Michigan,US-MI
+MRI,AK,Alaska,US-AK
+MRY,CA,California,US-CA
+MSL,AL,Alabama,US-AL
+MSN,WI,Wisconsin,US-WI
+MSO,MT,Montana,US-MT
+MSP,MN,Minnesota,US-MN
+MSS,NY,New York,US-NY
+MSY,LA,Louisiana,US-LA
+MTJ,CO,Colorado,US-CO
+MTM,AK,Alaska,US-AK
+MTP,NY,New York,US-NY
+MUE,HI,Hawaii,US-HI
+MVY,MA,Massachusetts,US-MA
+MWA,IL,Illinois,US-IL
+MYR,SC,South Carolina,US-SC
+MYU,AK,Alaska,US-AK
+NCN,AK,Alaska,US-AK
+NIB,AK,Alaska,US-AK
+NLG,AK,Alaska,US-AK
+NME,AK,Alaska,US-AK
+NUI,AK,Alaska,US-AK
+NUL,AK,Alaska,US-AK
+NUP,AK,Alaska,US-AK
+OAJ,NC,North Carolina,US-NC
+OAK,CA,California,US-CA
+OBU,AK,Alaska,US-AK
+OGD,UT,Utah,US-UT
+OGG,HI,Hawaii,US-HI
+OGS,NY,New York,US-NY
+OKC,OK,Oklahoma,US-OK
+OLF,MT,Montana,US-MT
+OLH,AK,Alaska,US-AK
+OMA,NE,Nebraska,US-NE
+OME,AK,Alaska,US-AK
+ONT,CA,California,US-CA
+OOK,AK,Alaska,US-AK
+ORD,IL,Illinois,US-IL
+ORF,VA,Virginia,US-VA
+ORH,MA,Massachusetts,US-MA
+ORI,AK,Alaska,US-AK
+ORV,AK,Alaska,US-AK
+OTH,OR,Oregon,US-OR
+OTZ,AK,Alaska,US-AK
+OWB,KY,Kentucky,US-KY
+OWD,MA,Massachusetts,US-MA
+PAE,WA,Washington,US-WA
+PAH,KY,Kentucky,US-KY
+PBG,NY,New York,US-NY
+PDT,OR,Oregon,US-OR
+PDX,OR,Oregon,US-OR
+PEC,AK,Alaska,US-AK
+PGA,AZ,Arizona,US-AZ
+PGD,FL,Florida,US-FL
+PGM,AK,Alaska,US-AK
+PGV,NC,North Carolina,US-NC
+PHF,VA,Virginia,US-VA
+PHL,PA,Pennsylvania,US-PA
+PHO,AK,Alaska,US-AK
+PHX,AZ,Arizona,US-AZ
+PIA,IL,Illinois,US-IL
+PIB,MS,Mississippi,US-MS
+PIE,FL,Florida,US-FL
+PIH,ID,Idaho,US-ID
+PIP,AK,Alaska,US-AK
+PIR,SD,South Dakota,US-SD
+PIT,PA,Pennsylvania,US-PA
+PIZ,AK,Alaska,US-AK
+PKA,AK,Alaska,US-AK
+PKB,WV,West Virginia,US-WV
+PLN,MI,Michigan,US-MI
+PNS,FL,Florida,US-FL
+PPG,AS,American Samoa,AS-WT
+PPV,AK,Alaska,US-AK
+PQI,ME,Maine,US-ME
+PQS,AK,Alaska,US-AK
+PRC,AZ,Arizona,US-AZ
+PSC,WA,Washington,US-WA
+PSE,PR,Puerto Rico,PR-U-A
+PSG,AK,Alaska,US-AK
+PSM,NH,New Hampshire,US-NH
+PSP,CA,California,US-CA
+PTH,AK,Alaska,US-AK
+PTU,AK,Alaska,US-AK
+PUB,CO,Colorado,US-CO
+PUW,WA,Washington,US-WA
+PVC,MA,Massachusetts,US-MA
+PVD,RI,Rhode Island,US-RI
+PVU,UT,Utah,US-UT
+PWM,ME,Maine,US-ME
+RAP,SD,South Dakota,US-SD
+RBY,AK,Alaska,US-AK
+RCE,WA,Washington,US-WA
+RDD,CA,California,US-CA
+RDM,OR,Oregon,US-OR
+RDU,NC,North Carolina,US-NC
+RFD,IL,Illinois,US-IL
+RHI,WI,Wisconsin,US-WI
+RIC,VA,Virginia,US-VA
+RIW,WY,Wyoming,US-WY
+RKD,ME,Maine,US-ME
+RKS,WY,Wyoming,US-WY
+RMP,AK,Alaska,US-AK
+RNO,NV,Nevada,US-NV
+ROA,VA,Virginia,US-VA
+ROC,NY,New York,US-NY
+ROP,MP,Northern Mariana Islands,MP-U-A
+ROW,NM,New Mexico,US-NM
+RSH,AK,Alaska,US-AK
+RSJ,WA,Washington,US-WA
+RST,MN,Minnesota,US-MN
+RSW,FL,Florida,US-FL
+RUI,NM,New Mexico,US-NM
+RUT,VT,Vermont,US-VT
+SAF,NM,New Mexico,US-NM
+SAN,CA,California,US-CA
+SAT,TX,Texas,US-TX
+SAV,GA,Georgia,US-GA
+SBA,CA,California,US-CA
+SBD,CA,California,US-CA
+SBN,IN,Indiana,US-IN
+SBP,CA,California,US-CA
+SBY,MD,Maryland,US-MD
+SCC,AK,Alaska,US-AK
+SCE,PA,Pennsylvania,US-PA
+SCF,AZ,Arizona,US-AZ
+SCK,CA,California,US-CA
+SCM,AK,Alaska,US-AK
+SDF,KY,Kentucky,US-KY
+SDP,AK,Alaska,US-AK
+SDY,MT,Montana,US-MT
+SEA,WA,Washington,US-WA
+SFB,FL,Florida,US-FL
+SFF,WA,Washington,US-WA
+SFO,CA,California,US-CA
+SGF,MO,Missouri,US-MO
+SGU,UT,Utah,US-UT
+SGY,AK,Alaska,US-AK
+SHD,VA,Virginia,US-VA
+SHG,AK,Alaska,US-AK
+SHH,AK,Alaska,US-AK
+SHR,WY,Wyoming,US-WY
+SHV,LA,Louisiana,US-LA
+SHX,AK,Alaska,US-AK
+SIT,AK,Alaska,US-AK
+SJC,CA,California,US-CA
+SJT,TX,Texas,US-TX
+SJU,PR,Puerto Rico,PR-U-A
+SKK,AK,Alaska,US-AK
+SLC,UT,Utah,US-UT
+SLK,NY,New York,US-NY
+SLN,KS,Kansas,US-KS
+SMF,CA,California,US-CA
+SMK,AK,Alaska,US-AK
+SMO,CA,California,US-CA
+SMX,CA,California,US-CA
+SNA,CA,California,US-CA
+SNP,AK,Alaska,US-AK
+SOV,AK,Alaska,US-AK
+SOW,AZ,Arizona,US-AZ
+SPI,IL,Illinois,US-IL
+SPN,MP,Northern Mariana Islands,MP-U-A
+SPS,TX,Texas,US-TX
+SRQ,FL,Florida,US-FL
+STC,MN,Minnesota,US-MN
+STG,AK,Alaska,US-AK
+STL,MO,Missouri,US-MO
+STS,CA,California,US-CA
+STT,VI,U.S. Virgin Islands,VI-ST
+STX,VI,U.S. Virgin Islands,VI-SC
+SUN,ID,Idaho,US-ID
+SUX,IA,Iowa,US-IA
+SVA,AK,Alaska,US-AK
+SVC,NM,New Mexico,US-NM
+SVS,AK,Alaska,US-AK
+SWF,NY,New York,US-NY
+SWO,OK,Oklahoma,US-OK
+SXP,AK,Alaska,US-AK
+SXQ,AK,Alaska,US-AK
+SYR,NY,New York,US-NY
+TAL,AK,Alaska,US-AK
+TBN,MO,Missouri,US-MO
+TCT,AK,Alaska,US-AK
+TEB,NJ,New Jersey,US-NJ
+TEK,AK,Alaska,US-AK
+TEX,CO,Colorado,US-CO
+TIQ,MP,Northern Mariana Islands,MP-U-A
+TKE,AK,Alaska,US-AK
+TKJ,AK,Alaska,US-AK
+TLA,AK,Alaska,US-AK
+TLH,FL,Florida,US-FL
+TLT,AK,Alaska,US-AK
+TNK,AK,Alaska,US-AK
+TOG,AK,Alaska,US-AK
+TOL,OH,Ohio,US-OH
+TPA,FL,Florida,US-FL
+TRI,TN,Tennessee,US-TN
+TSM,NM,New Mexico,US-NM
+TTN,NJ,New Jersey,US-NJ
+TUL,OK,Oklahoma,US-OK
+TUP,MS,Mississippi,US-MS
+TUS,AZ,Arizona,US-AZ
+TVC,MI,Michigan,US-MI
+TVF,MN,Minnesota,US-MN
+TWA,AK,Alaska,US-AK
+TWF,ID,Idaho,US-ID
+TXK,AR,Arkansas,US-AR
+TYR,TX,Texas,US-TX
+TYS,TN,Tennessee,US-TN
+UGS,AK,Alaska,US-AK
+UIN,IL,Illinois,US-IL
+UNK,AK,Alaska,US-AK
+USA,NC,North Carolina,US-NC
+VAK,AK,Alaska,US-AK
+VCT,TX,Texas,US-TX
+VEE,AK,Alaska,US-AK
+VEL,UT,Utah,US-UT
+VLD,GA,Georgia,US-GA
+VPS,FL,Florida,US-FL
+VQS,PR,Puerto Rico,PR-U-A
+VRB,FL,Florida,US-FL
+WAA,AK,Alaska,US-AK
+WBB,AK,Alaska,US-AK
+WBQ,AK,Alaska,US-AK
+WFB,AK,Alaska,US-AK
+WLK,AK,Alaska,US-AK
+WMO,AK,Alaska,US-AK
+WNA,AK,Alaska,US-AK
+WRG,AK,Alaska,US-AK
+WSN,AK,Alaska,US-AK
+WST,RI,Rhode Island,US-RI
+WSX,WA,Washington,US-WA
+WTK,AK,Alaska,US-AK
+WTL,AK,Alaska,US-AK
+WWP,AK,Alaska,US-AK
+WWT,AK,Alaska,US-AK
+WYS,MT,Montana,US-MT
+XNA,AR,Arkansas,US-AR
+XWA,ND,North Dakota,US-ND
+YAK,AK,Alaska,US-AK
+YKM,WA,Washington,US-WA
+YUM,AZ,Arizona,US-AZ

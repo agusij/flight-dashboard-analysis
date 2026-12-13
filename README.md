@@ -1,41 +1,64 @@
-# Flight Dashboard Analysis
+# Flight Fare Explorer
 
-A Streamlit portfolio project exploring how prices paid for nonstop, one-way U.S. tickets vary by route, airline and purchase window. The first analysis uses the August 2026 BTS DB1C release and starts with JFK → LAX.
+An interactive Streamlit dashboard for U.S. nonstop, one-way fares. It uses public Bureau of Transportation Statistics (BTS) DB1C ticket samples. The market snapshot is August 2026. Monthly comparisons cover June through August 2026.
 
-## Start in VS Code
+## Explore the dashboard
 
-Open this project folder in VS Code and enable the Python and Jupyter extensions. In the integrated terminal, create an environment for the project:
+- **Market Explorer** filters origins by state or territory. Select a destination on the map or in the dropdown to update the linked analysis views. The default route cutoff is 500 positive fares. **See all routes** removes that cutoff.
+- **Route Deep Dive** shows median paid fare, sample ticket value, airline shares, booking-window fare ranges, and taxes. Turn off **Follow Market Explorer** to choose a route here.
+- **Airline Benchmark** compares monthly median fares and positive ticket counts for selected operating airlines. A monthly median needs at least 50 positive fares. The sample-size chart keeps smaller groups, and gaps mark months without eligible observations. The August comparison shows booking-window coverage and, where supported, observed and standardized carrier means.
+
+## Run locally
+
+The repository includes the compact data exports used by Streamlit.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+## Reproduce the analysis in VS Code
+
+Install the Python and Jupyter extensions, then install the analysis dependencies in the same environment:
+
+```bash
 python -m pip install duckdb ipykernel
 ```
 
-Open [the exploration notebook](notebooks/01_explore_db1c.ipynb), choose **Select Kernel**, and select the project's `.venv` Python environment. Run the cells from top to bottom. The first session covers the source schema, row count and a five-record preview.
+Download the **June, July, and August 2026** public DB1C archives, extract their Parquet members into `data/DB1C/`, and select `.venv` as the notebook kernel. The August notebook expects `DB1C.PUBLIC.202608.REL02.17NOV2026.parquet`. [BTS downloads and documentation](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product)
 
-The notebook reads `data/DB1C/DB1C.PUBLIC.202608.REL02.17NOV2026.parquet` directly. The original files stay local in `data/DB1C/`. [BTS downloads and documentation](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product)
+1. [Explore DB1C](notebooks/01_explore_db1c.ipynb) establishes the source schema, route filters, and a JFK → LAX fare baseline.
+2. [Market Coverage](notebooks/02_market_coverage.ipynb) measures filter attrition and sample coverage, then audits fare and tax quality, zero fares, and repeated ticket profiles.
+3. [Airline Benchmark](notebooks/03_airline_benchmark.ipynb) compares booking windows, tests eligibility thresholds, and estimates uncertainty for the JFK → LAX benchmark.
 
-## Build order
-
-1. Profile the source and verify how it records itineraries, stops, airlines and fares.
-2. Agree on the ticket filters and validate the first fare comparison in the notebook.
-3. Build the preparation script to reproduce the compact dataset in `data/processed/`.
-4. Build and verify the Streamlit dashboard locally, then deploy it on Community Cloud.
-
-## Rebuild the dashboard dataset
-
-After running the notebook, generate the compact JFK → LAX ticket sample from the same environment:
+Rebuild the exports from the project root:
 
 ```bash
 python scripts/prepare_data.py
 ```
 
-The script writes `data/processed/jfk_lax_fares.csv` with the fare, operating airline and purchase window for each qualifying ticket. The August 2026 release should produce 16,841 rows.
+| Export in `data/processed/` | Contents |
+| --- | --- |
+| `market_summary.csv` | August route totals and median paid fares |
+| `route_details.csv` | August route, airline, and purchase-window metrics |
+| `monthly_route_metrics.csv` | Reporting month, route, airline, paid ticket counts, median fares, and tax totals |
+| `airport_states.csv` | Full state and territory labels alongside source region codes |
+| `jfk_lax_fares.csv` | Reference ticket sample for the first notebook, including the original window code |
 
-To open the dashboard locally from the same environment:
+The pipeline selects the highest release number available for each monthly period. Raw BTS files and virtual environments stay outside Git via `.gitignore`. Commit the compact CSVs and map reference files with the app so a fresh clone can run.
 
-```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
+## Metric definitions
+
+- A route is a directional airport pair. The analysis keeps one-segment tickets with an empty intermediate-stop field. Paid-fare statistics use positive ticket amounts, including reported taxes and fees. Reported $0 fares are counted separately.
+- Sample ticket value is the sum of positive ticket amounts in the BTS sample. It is an observed sample total.
+- The purchase-window label **Unknown** includes the original code `21UP`. Overall positive-fare metrics include those tickets, while booking-window charts use documented groups.
+- Average tax and tax share use the same positive-fare tickets with reported taxes between zero and the total fare. Tax share is the sum of taxes divided by the sum of those ticket amounts.
+- Standardized mean fares apply the same route-level purchase-window weights to every eligible airline. The comparison needs at least two carriers with 50 positive fares in each documented window. Cabin mix, fare rules, and travel dates can still affect observed prices.
+
+## Map and deployment
+
+Airport coordinates come from [OurAirports](https://ourairports.com/data/). U.S. state outlines come from [US Atlas 3.0.1](https://github.com/topojson/us-atlas).
+
+For Streamlit Community Cloud, select `main` and `app.py` from the GitHub repository. The app installs dependencies from `requirements.txt` and reads the committed processed data and map references. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
