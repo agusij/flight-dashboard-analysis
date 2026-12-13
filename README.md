@@ -6,6 +6,8 @@ An interactive Streamlit dashboard for U.S. nonstop, one-way fares. It uses publ
 
 [Open the live Flight Fare Explorer](https://agusij-flight-fare-explorer.streamlit.app/) and click **Try JFK → LAX** to load the route across all three tabs.
 
+![Market Explorer map of routes from JFK alongside the JFK to LAX fare summary, showing a $361.40 median paid fare](docs/images/market-explorer-jfk-lax.jpg)
+
 In the August 2026 BTS sample, Delta's mean paid fare on JFK → LAX was $224.79 above JetBlue's across the three documented booking windows. Applying the same booking-window mix to both airlines narrowed the gap to $190.09. See **Airline Benchmark** for the comparison.
 
 Use the top navigation to switch between **Flight Fare Explorer** and **Documentation**. The in-app guide explains route selection, metric definitions, and the data coverage.
